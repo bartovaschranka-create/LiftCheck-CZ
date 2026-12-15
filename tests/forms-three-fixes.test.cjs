@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium,webkit,devices}=require(path.join(process.env.CODEX_NODE_MODULES,'playwright'));
 const root=path.resolve(__dirname,'..');
 (async()=>{
- const wk=process.env.LIFTCHECK_TEST_ENGINE==='webkit';const browser=wk?null:await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
+ const wk=process.env.LIFTCHECK_TEST_ENGINE==='webkit';const browser=wk?null:await chromium.launch({executablePath:process.env.LIFTCHECK_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
  try{for(const profile of wk?['iPhone 13']:['Pixel 7']){
   const options={...devices[profile],serviceWorkers:'block'};
   const context=wk?await webkit.launchPersistentContext(fs.mkdtempSync(path.join(require('node:os').tmpdir(),'liftcheck-forms-')),options):await browser.newContext(options);
