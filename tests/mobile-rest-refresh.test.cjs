@@ -3,7 +3,7 @@ const {chromium,webkit,devices}=require(path.join(process.env.CODEX_NODE_MODULES
 const root=path.resolve(__dirname,'..');
 (async()=>{
  const wk=process.env.LIFTCHECK_TEST_ENGINE==='webkit';
- const browser=await(wk?webkit.launch():chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'}));
+ const browser=await(wk?webkit.launch():chromium.launch({executablePath:process.env.LIFTCHECK_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'}));
  try{for(const device of wk?['iPhone 13','iPad (gen 7)']:['Pixel 7']){
   const context=await browser.newContext({...devices[device],serviceWorkers:'block'});
   let mode='ok',pages=0;

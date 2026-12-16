@@ -1,8 +1,8 @@
 {
-  "version": "5.399",
-  "appVersion": "1.6 / 5.399",
-  "cacheName": "liftcontrol-cz-v1-6-5-399",
-  "url": "./index.html?v=5.399",
-  "releasedAt": "2026-11-24",
-  "message": "Opravy firem, externích zákazníků, tisku a PDF, ukládání úprav, zápisu modelu a fotografování."
+  "version": "5.400",
+  "appVersion": "1.6 / 5.400",
+  "cacheName": "liftcontrol-cz-v1-6-5-400",
+  "url": "./index.html?v=5.400",
+  "releasedAt": "2026-12-15",
+  "message": "Opravy uložených protokolů, kontrolních bodů podle konstrukce, archivu oprav, baterií, plánu práce a bezpečné aktualizace."
 }

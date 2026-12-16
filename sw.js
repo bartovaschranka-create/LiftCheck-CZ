@@ -1,4 +1,4 @@
-const CACHE_NAME = 'liftcontrol-cz-v1-6-5-399';
+const CACHE_NAME = 'liftcontrol-cz-v1-6-5-400';
 const CORE_APP_SHELL = [
   './index.html',
   './revize-machine-db.js',
@@ -25,7 +25,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(async cache => {
-        await cache.addAll(CORE_APP_SHELL);
+        await cache.addAll(CORE_APP_SHELL.map(path => new Request(path, {cache:'reload'})));
         await Promise.all(OPTIONAL_APP_SHELL.map(async path => {
           try{
             const response = await fetch(new Request(path, {cache:'reload'}));
@@ -36,7 +36,7 @@ self.addEventListener('install', event => {
           }
         }));
       })
-      .then(() => self.skipWaiting())
+
   );
 });
 
@@ -49,7 +49,7 @@ self.addEventListener('message', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME && /^liftcontrol-cz-v1-6-\d+-\d+$/.test(key)).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -92,19 +92,12 @@ self.addEventListener('fetch', event => {
   }
 
   if (request.mode === 'navigate') {
-    const network = fetchAndCache(request, './index.html', {cache:'no-store'});
+    const network = fetchAndCache(request, './index.html', {cache:'no-store'}).then(response => {
+      if(!response || !response.ok) throw new Error('App shell is unavailable');
+      return response;
+    });
     event.waitUntil(network.then(() => undefined, () => undefined));
-    if(url.searchParams.has('update')){
-      event.respondWith(
-        network.catch(() => caches.open(CACHE_NAME).then(cache => cache.match('./index.html')))
-      );
-      return;
-    }
-    event.respondWith(
-      caches.open(CACHE_NAME)
-        .then(cache => cache.match('./index.html'))
-        .then(cached => cached || network)
-    );
+    event.respondWith(network.catch(() => caches.open(CACHE_NAME).then(cache => cache.match('./index.html'))));
     return;
   }
 

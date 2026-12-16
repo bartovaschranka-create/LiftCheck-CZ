@@ -88,8 +88,8 @@ const root=path.resolve(__dirname,'..'),origin='http://127.0.0.1:4179';
    // Old local-only orders are checked even after 14 days; an existing remote order is never overwritten.
    await page.evaluate(()=>{partsData=[];saveLocalParts([{id:'order',serial:'TEST-001',createdAt:'2020-01-01',note:'Stale legacy copy'}, {id:'legacy-missing',serial:'TEST-001',createdAt:'2020-01-01',note:'Old local only'}]);});
    await page.evaluate(()=>retryPendingPartSync());assert.equal(server.get('nahradni_dily/order').fields.note.stringValue,'Offline edit');assert.ok(server.has('nahradni_dily/legacy-missing'));
-   const conflict=await page.evaluate(async()=>{partsData=[];saveLocalParts([{id:'order',serial:'TEST-001',updatedAt:'2000-01-01',note:'Stale pending edit',syncPending:true}]);await retryPendingPartSync();return loadLocalParts()[0];});
-   assert.equal(server.get('nahradni_dily/order').fields.note.stringValue,'Offline edit');assert.ok(conflict.syncPending);assert.match(conflict.syncError,/novější objednávka/);
+   const conflict=await page.evaluate(async()=>{partsData=[];saveLocalParts([{id:'order',serial:'TEST-001',updatedAt:'2000-01-01',note:'Stale pending edit',syncPending:true}]);await retryPendingPartSync();return loadLocalParts().find(row=>row.id==='order');});
+   assert.equal(server.get('nahradni_dily/order').fields.note.stringValue,'Offline edit');assert.ok(conflict.syncPending,JSON.stringify(conflict));assert.match(conflict.syncError,/novější objednávka/);
    // Persist the outbox before an upload is allowed to complete; serialize retries.
    const outbox=await page.evaluate(async()=>{
     storageAvailable=true;storage={};let release,notifyStarted;const started=new Promise(resolve=>{notifyStarted=resolve;});uploadDataUrl=()=>new Promise(r=>{release=r;notifyStarted();});
