@@ -62,7 +62,7 @@ const root=path.resolve(__dirname,'..'),origin='https://liftcheck.test';
       await page.goto(origin+'/reset.html?old=5.138');
       assert.equal(await page.locator('#updateButton').isEnabled(),true);
       await page.locator('#updateButton').click();
-      await page.waitForURL(/index\.html\?v=5\.400&update=/);
+      await page.waitForURL(url=>url.searchParams.get("v")===require("../version.json").version&&url.searchParams.has("update"));
       assert.deepEqual(errors,[]);
       await context.close();
     }

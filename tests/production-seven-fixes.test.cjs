@@ -115,7 +115,7 @@ function storage(){const map=new Map([['draft','keep'],['outbox-photo','keep']])
   let online=true,skip=0;
   run(sw,{
     self:{location:{origin:'https://example.test'},addEventListener:(event,fn)=>handlers[event]=fn,clients:{claim:async()=>{}},skipWaiting:()=>skip++},
-    caches:{open:async()=>({match:async key=>cached.get(key),put:async(key,value)=>cached.set(key,value),addAll:async()=>{}}),keys:async()=>['foreign-data','liftcontrol-cz-v1-6-5-138','liftcontrol-cz-v1-6-5-400'],delete:async key=>deleted.push(key)},
+    caches:{open:async()=>({match:async key=>cached.get(key),put:async(key,value)=>cached.set(key,value),addAll:async()=>{}}),keys:async()=>['foreign-data','liftcontrol-cz-v1-6-5-138',require('../version.json').cacheName],delete:async key=>deleted.push(key)},
     fetch:async()=>{if(!online)throw Error('offline');return new Response('new online app')},
     Request:class{constructor(path,options){this.path=path;this.options=options}},URL,console,setTimeout,clearTimeout,AbortController
   });

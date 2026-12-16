@@ -1,8 +1,8 @@
 {
-  "version": "5.400",
-  "appVersion": "1.6 / 5.400",
-  "cacheName": "liftcontrol-cz-v1-6-5-400",
-  "url": "./index.html?v=5.400",
-  "releasedAt": "2026-12-15",
-  "message": "Opravy uložených protokolů, kontrolních bodů podle konstrukce, archivu oprav, baterií, plánu práce a bezpečné aktualizace."
+  "version": "5.401",
+  "appVersion": "1.6 / 5.401",
+  "cacheName": "liftcontrol-cz-v1-6-5-401",
+  "url": "./index.html?v=5.401",
+  "releasedAt": "2026-12-16",
+  "message": "Opravy protokolů a bezpečných aktualizací; trvalé uložení revizí a historie při zaplnění malého úložiště."
 }

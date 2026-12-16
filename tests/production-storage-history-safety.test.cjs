@@ -132,7 +132,7 @@ const root=path.resolve(__dirname,'..'),origin='http://127.0.0.1:4187';
    firebaseAvailable=true;await retryPendingAuditSync();await retryPendingAuditSync();
    const acknowledged=loadLocalAudit().find(row=>row.id===pending.id);
    firebaseAvailable=false;Storage.prototype.setItem=function(key,value){if(key==='liftcontrol_audit_local')throw new DOMException('quota','QuotaExceededError');return realSetItem.call(this,key,value);};
-   await logAuditAction('status','part',{id:'failed-audit',serial:'SN-AUDIT'},'Explicit author');const protectedAudit=unsavedAuditEntries.size===1;
+   await logAuditAction('status','part',{id:'failed-audit',serial:'SN-AUDIT'},'Explicit author');const auditDb=await openRevizeDurableDb();let backedAudit;try{backedAudit=await new Promise((resolve,reject)=>{const request=auditDb.transaction(REVIZE_IDB_STORE,'readonly').objectStore(REVIZE_IDB_STORE).get('liftcontrol_audit_local');request.onsuccess=()=>resolve(request.result||[]);request.onerror=()=>reject(request.error);});}finally{auditDb.close();}const protectedAudit=unsavedAuditEntries.size===1||backedAudit.some(row=>row.entityId==='failed-audit'&&row.auditPending);
    Storage.prototype.setItem=realSetItem;firebaseAvailable=true;await retryPendingAuditSync();setAndVerifyFirestore=realSave;
    return {count,writes,acknowledged:!acknowledged.auditPending,before:acknowledged.before.note,after:acknowledged.after.note,protectedAudit,recovered:unsavedAuditEntries.size===0};
   });
